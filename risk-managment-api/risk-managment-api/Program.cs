@@ -2,9 +2,13 @@ using Microsoft.EntityFrameworkCore;
 using risk_managment_api.Data;
 
 var builder = WebApplication.CreateBuilder(args);
+// Add services to the container.
+
+// Get connection string stored in user secrets
 var connectionString = builder.Configuration["ConnectionStrings:DefaultConnection"];
 
-// Add services to the container.
+builder.Services.AddDbContext<RiskDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
